@@ -1,0 +1,380 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[2]{\lVert #1\rVert_{#2}}
+\title{Exponential decay below the critical density for a long-range Glauber dynamics at finite time}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Start the Glauber dynamics on $\Z^2$ with logistic update rule and the unbounded-range kernel $J(z)=2^{-\norm z1}$
+from independent spins of plus density $\rho$, and look at the spins at time one. We show that for every $\rho$ below
+the critical density for nearest-neighbour plus percolation, the probability that the origin is joined to distance
+$n$ by plus spins is at most $e^{-cn}$. Alves, Amir, Baldasso and Teixeira proved a sharp threshold for the nearest-neighbour
+Glauber dynamics of the Ising model with a bound $\exp(-cn/\log^{\varepsilon}n)$ below criticality, and remarked that unbounded range,
+even with exponentially decaying couplings, needs new ideas. The proof uses the inequality of O'Donnell, Saks, Schramm and Servedio on the product of
+whole site records (initial spin, clock and update marks), a finite random representation of each update, and a
+comparison of record influences with initial-spin pivotality through the event that a site has no clock ring.
+\end{abstract}
+
+\section{Introduction}
+
+On $\Z^2$ write $J(z)=2^{-\norm z1}$ for $z\ne0$ and $J(0)=0$. Start from independent spins $\sigma_x(0)\in\{-1,+1\}$,
+plus with probability $\rho\in[0,1]$. Each site carries a rate-one Poisson clock. When the clock at $x$ rings, the spin
+at $x$ is replaced by plus with probability
+\[
+  \ell\Bigl(\sum_z J(z)\sigma_{x+z}\Bigr),\qquad \ell(h)=\frac1{1+e^{-h}},
+\]
+and by minus otherwise, using the spins just before the ring; clocks and update randomness are independent. Plus
+paths use nearest-neighbour edges and the spins at time $1$. Write $B_n=[-n,n]^2\cap\Z^2$ and
+$\partial B_n=\{x:\norm x\infty=n\}$, and let
+\[
+  \theta_n(\rho)=\Pp_\rho(0\leftrightarrow\partial B_n),\qquad n\ge1 ,
+\]
+be the probability of a plus path from the origin to $\partial B_n$ at time $1$. Let $\rho_c$ be the infimum of the
+initial densities for which an infinite plus cluster exists at time $1$ with positive probability. The dynamics is
+attractive, so its probability is nondecreasing in $\rho$. Appendix~\ref{app:nontrivial} shows
+$1-e^{-\lambda}\le\rho_c\le e^{-\lambda}$ with $\lambda=10^{-5}$.
+
+\begin{theorem}\label{thm:main}
+For every $\rho\in[0,\rho_c)$ there is $c_\rho>0$ such that $\theta_n(\rho)\le e^{-c_\rho n}$ for every integer
+$n\ge1$.
+\end{theorem}
+
+Alves, Amir, Baldasso and Teixeira~\cite{AABT} developed sharp-threshold methods for percolation of the spins of a
+planar dynamics at a fixed time. For the nearest-neighbour Glauber dynamics of the Ising model they
+proved that the phase transition in $\rho$ is sharp, with
+$\Pp_\rho(B_n\leftrightarrow\partial B_{2n})\le\exp(-c\,n/\log^{\varepsilon}n)$ below the critical density
+\cite[Theorem~1.2]{AABT}. In their list of open problems they ask whether the off-critical decay is exponential
+\cite[\S8, second list, item~1]{AABT}, and they remark that their techniques do not reach spins interacting with unbounded range,
+``even in the case that the coupling constants decay exponentially fast with the distance between sites''
+\cite[\S8, second list, item~3]{AABT}. Theorem~\ref{thm:main} gives exponential decay below criticality for one dynamics of this
+unbounded-range type. It does not treat the regime above $\rho_c$.
+
+The argument follows the decision-tree method of Duminil-Copin, Raoufi and Tassion~\cite{DRT}, built on the
+inequality of O'Donnell, Saks, Schramm and Servedio~\cite{OSSS}. Two difficulties in~\cite{AABT} come from the clocks:
+the randomness is not a family of independent bits, and only the initial spins enter the derivative in $\rho$
+\cite[\S4, Remark~6]{AABT}. Here the OSSS inequality is applied on the product space whose coordinates are entire site
+records, so nothing is conditioned on the clocks. Influences of records are compared with pivotality of initial
+spins by monotonicity and the event, of probability $e^{-1}$, that a site has no clock ring before time $1$
+(Section~\ref{sec:influence}). To handle the unbounded range, each update is written as an increasing function of a
+finite random set of neighbours, using the Bernoulli race of Dughmi, Hartline, Kleinberg and
+Niazadeh~\cite{DHKN} (Section~\ref{sec:race}); the exponential decay of $J$ then gives an exponential tail for the
+backward dependency sets (Section~\ref{sec:backward}).
+
+\section{A finite random update}\label{sec:race}
+
+Put $W=\sum_z J(z)=4\sum_{r\ge1}r2^{-r}=8$; there are $4r$ sites at $\ell^1$ distance $r$ from the origin. At each
+clock ring, generate independent trials. A trial chooses a fair sign, a Poisson count of mean $W$, and that many
+independent displacements with law $J/W$. It succeeds if all sampled spins have its sign. The new spin is the sign of
+the first success. A trial with count zero succeeds whatever the configuration, so we store, as the \emph{mark} of the
+ring, the trials up to and including the first with count zero. With the mark fixed, raising the input spins can only
+add plus successes and remove minus successes. Hence if the first success was plus it remains plus and no earlier
+minus success appears, and every marked update is an increasing function of the spins it samples.
+
+For fixed spins let $p$ be the probability that one displacement with law $J/W$ lands on a plus spin; then
+$\sum_zJ(z)\sigma_{x+z}=W(2p-1)$. By the Poisson generating function a single trial succeeds with sign plus with
+probability $a_+=e^{-W(1-p)}/2$ and with sign minus with probability $a_-=e^{-Wp}/2$, both positive. The output is plus
+with probability $a_+/(a_++a_-)=\ell(W(2p-1))$, and the mark is independent of the spins just before the ring. This is
+the stated transition rule.
+
+Let $K(z)$ be the expected number of stored occurrences of the displacement $z$ in one mark, counting repetitions.
+Trial $i$ is stored with probability $(1-e^{-W})^{i-1}$, independently of its own samples, so $K(z)=e^WJ(z)$. For
+$0<a<\log2$ put
+\[
+  M_a=\sum_zK(z)e^{a\norm z1}=e^W\sum_{r\ge1}4r\,(e^a/2)^r<\infty .
+\]
+
+\section{Backward dependency sets}\label{sec:backward}
+
+To evaluate the spin at $(y,t)$, take the latest ring at $y$ before time $t$ and evaluate, at the time just before that
+ring, the spins at all stored displacements of its mark; if there is no earlier ring, read the initial spin at $y$.
+A \emph{backward path} of length $j$ from $(y,1)$ uses $j$ rings at strictly decreasing times, the first at $y$ and
+each later one at the site reached by a stored displacement of the previous ring. For an upper bound we allow every
+ring at each step, not only the latest one. The expected number of such paths, each weighted by $e^{a}$ to the total
+$\ell^1$ length of its displacements, is $M_a^j/j!$: the marked Poisson factorial moment measure integrates over the
+simplex $1>t_1>\dots>t_j>0$, rings at distinct times are distinct points even when a site recurs, and marks at
+distinct rings are independent. Length zero contributes one. Hence the exploration reads finitely many records almost
+surely, and for every $x,y$
+\begin{equation}\label{eq:tail}
+  \Pp(\text{some backward path from $(y,1)$ reaches site $x$})\le e^{M_a}e^{-a\norm{x-y}1}.
+\end{equation}
+The same count with any finite time horizon $T$ in place of $1$ gives finite dependency sets on $[0,T]$. This yields
+the graphical construction: the spins in a finite set at time $1$ are determined by the finitely many records in their
+backward dependency set, and processes in finite boxes, with exterior spins frozen to either sign, agree with the
+infinite-volume process on that set once the box contains it.
+
+The law does not depend on the construction. Couple two processes with the same rates by uniform variables at each
+ring, and let them share initial spins and records in a finite set $D$. At a ring the outcomes can differ only if the
+fields differ, and then with probability at most $\sup\ell'\cdot\sum_zJ(z)\cdot2\cdot\one\{\text{disagreement at }x+z\}
+\le\frac12\sum_z J(z)\one\{\cdots\}$. So the disagreement probabilities satisfy
+\[
+  d_t(x)\le\one_{D^c}(x)+\int_0^t\sum_z\tfrac12J(z)\,d_s(x+z)\,ds .
+\]
+Iterating to depth $j$ leaves a remainder at most $(tW/2)^j/j!$, and each completed term is a weighted sum over
+sequences of displacements ending outside $D$; by the exponential moment of $J$ it tends to zero as $D$ grows around
+$x$. Hence every construction with these rates has the same finite-time local law.
+
+\section{Influences and the derivative}\label{sec:influence}
+
+Fix $R\ge n$, freeze the spins outside $B_R$ to minus, and let $f_{n,R}$ be the indicator of a plus path from $0$ to
+$\partial B_n$ at time $1$ in this process, with $\theta_{n,R}(\rho)=\E_\rho f_{n,R}$. By attractiveness this process
+is dominated by the infinite-volume one, so $\theta_{n,R}\le\theta_n$. The \emph{record} of a site consists of its
+initial spin and all its marked rings in $[0,1]$; the records of different sites are independent, and $f_{n,R}$ is a
+function of the records in $B_R$. For $x\in B_R$ let $I_x$ be the probability that $f_{n,R}$ changes when the record
+of $x$ is replaced by an independent copy, and let $D_x$ be the probability that the initial spin at $x$ is pivotal
+for $f_{n,R}$ when all rings, marks and other initial spins are fixed.
+
+\begin{lemma}\label{lem:influence}
+$I_x\le e\,D_x$ for every $x\in B_R$.
+\end{lemma}
+
+\begin{proof}
+Fix the records of all other sites. Compare the record of $x$ with the two records that have no ring and constant
+spin minus, respectively plus. In time order of the (finitely many) rings in $B_R$, monotonicity of the marked updates
+shows that the spin of every site under any record of $x$ lies between its values under these two extremal records;
+and the spin of $x$ lies between minus and plus by definition. Since $f_{n,R}$ is increasing in the time-one spins, a change of $f_{n,R}$
+under resampling forces the two extremal records to give different values of $f_{n,R}$, an event $E$ measurable with
+respect to the other records. So $I_x\le\Pp(E)$. With probability $e^{-1}$, independently of the other records, $x$
+has no ring in $[0,1]$; on that event its spin is constant and equal to its initial value, and the initial spin is
+pivotal exactly on $E$. Hence $D_x\ge e^{-1}\Pp(E)\ge e^{-1}I_x$.
+\end{proof}
+
+Conditioning on all rings and marks and applying Russo's formula~\cite{Rus} to the independent initial spins gives
+$\theta_{n,R}'(\rho)=\sum_{x\in B_R}D_x$.
+
+\section{A decision tree for the one-arm event}
+
+Choose $k$ uniformly from $\{1,\dots,n\}$. Explore all plus clusters, within $B_n$, that meet $\partial B_k$: query
+the time-one spins on $\partial B_k$, then the nearest neighbours in $B_n$ of discovered plus sites. Resolve each
+time-one spin query by the backward exploration of Section~\ref{sec:backward}, reading each record at most once. Every
+path from $0$ to $\partial B_n$ crosses $\partial B_k$, so the explored clusters determine $f_{n,R}$. Let $\delta_x$
+be the probability, over the records and $k$, that this randomized algorithm reads the record of $x$.
+
+Set $\theta_0=1$, $u_j=\sqrt{\theta_j}$ for $j\ge0$ and $S_n=\sum_{j=0}^{n-1}u_j$, all at the same $\rho$ and in
+infinite volume.
+
+\begin{lemma}\label{lem:reveal}
+For every $x\in B_R$,
+\[
+  \delta_x\le\frac{A\,S_n}{n},\qquad A=6e^{M_a/2}\sum_{z\in\Z^2}e^{-a\norm z1/2}<\infty .
+\]
+\end{lemma}
+
+\begin{proof}
+Fix $k$ and $y\in B_n$, and put $d=|\norm y\infty-k|$. If $d\ge2$, a query at $y$ requires a neighbour $v$ of $y$
+joined by a plus path in $B_n$ to $\partial B_k$; since $\bigl|\norm w\infty-\norm v\infty\bigr|\le\norm{w-v}\infty$,
+such a path reaches $\ell^\infty$ distance at least $d-1$ from $v$. By domination and translation invariance the
+probability of a query at $y$ is at most $4\theta_{d-1}$, and its square root at most $2u_{d-1}$. For $d\le1$ we use
+the bound $1\le2u_0$. Each value $d\ge1$ arises for at most two values of $k$ and $d\le n$, so
+\[
+  \sum_{k=1}^n\sqrt{\Pp_k(\text{query at }y)}\le2+2\cdot2+4\sum_{j=1}^{n-1}u_j\le6S_n .
+\]
+If the record of $x$ is read, some query at a $y\in B_n$ has a backward path to $x$. By Cauchy--Schwarz and
+\eqref{eq:tail}, for fixed $k$ this has probability at most
+$\sum_y\sqrt{\Pp_k(\text{query at }y)}\,e^{M_a/2}e^{-a\norm{x-y}1/2}$. Averaging over $k$ gives the claim.
+\end{proof}
+
+The OSSS inequality holds for randomized decision trees on any product of probability spaces
+\cite[Theorem~3.1]{OSSS} (see also~\cite[\S1]{DRT}). It is stated there for $\pm1$-valued functions; applied to $2f_{n,R}-1$ it gives, with a factor $1/4$ to spare,
+\[
+  \theta_{n,R}(1-\theta_{n,R})\le\sum_{x\in B_R}\delta_x I_x .
+\]
+Together with Lemmas~\ref{lem:influence} and~\ref{lem:reveal} and Russo's formula,
+\begin{equation}\label{eq:rhoR}
+  \theta_{n,R}'(\rho)\ge\frac{n}{e A S_n(\rho)}\,\theta_{n,R}(\rho)\bigl(1-\theta_{n,R}(\rho)\bigr).
+\end{equation}
+
+We let $R\to\infty$ for fixed $n$. Conditional on all rings and marks, both $f_{n,R}$ and the infinite-volume
+indicator $f_n$ depend only on the initial spins in the backward dependency set of $B_n$, whose expected size is at
+most $|B_n|e^{M_a}$, since each site read is the end of a backward path and the weighted path count of
+Section~\ref{sec:backward} bounds the expected number of such paths by $e^{M_a}$ for each starting site. Their conditional probabilities are polynomials in $\rho$ whose derivatives
+are bounded by the size of that set, and they coincide once $B_R$ contains it. Dominated convergence gives that
+$\theta_n$ is continuously differentiable on $[0,1]$ (one-sided at the endpoints) and that~\eqref{eq:rhoR} holds with
+$\theta_n$ in place of $\theta_{n,R}$:
+\begin{equation}\label{eq:rho}
+  \theta_n'(\rho)\ge\frac{n}{e A S_n(\rho)}\,\theta_n(\rho)\bigl(1-\theta_n(\rho)\bigr).
+\end{equation}
+
+\section{Integration below the critical density}\label{sec:integration}
+
+A site whose last ring before time $1$ begins with a trial of count zero and sign minus is minus at time $1$. This has
+probability $\varepsilon=(1-e^{-1})e^{-W}/2>0$ whatever the other records, so $1-\theta_n\ge\varepsilon$. Forcing plus
+in the same way at every site of a fixed path shows $\theta_n>0$ for every $\rho$, including $\rho=0$. From
+\eqref{eq:rho}, with $b=\varepsilon/(2eA)$,
+\begin{equation}\label{eq:u}
+  u_n'(\rho)\ge b\,\frac{n\,u_n(\rho)}{S_n(\rho)} .
+\end{equation}
+The functions $u_j$ and $S_n$ are nondecreasing in $\rho$. As $n\to\infty$, $\theta_n$ decreases to the probability
+that the origin lies in an infinite plus cluster, which vanishes for $\rho<\rho_c$.
+
+For $n\ge2$ put $H_n(r)=(\log n)^{-1}\sum_{j=1}^nu_j(r)/j$. If $r<\rho_c$ then $u_j(r)\to0$ and so $H_n(r)\to0$.
+Since $S_1=1$ and $\log S_{j+1}-\log S_j=\log(1+u_j/S_j)\le u_j/S_j$, \eqref{eq:u} gives
+\[
+  H_n'(r)\ge\frac b{\log n}\sum_{j=1}^n\frac{u_j(r)}{S_j(r)}\ge\frac b{\log n}\log S_{n+1}(r).
+\]
+For $s<t<\rho_c$, integrating and using monotonicity of $S_{n+1}$,
+$b(t-s)\log S_{n+1}(s)/\log n\le H_n(t)-H_n(s)\to0$; in particular $S_n(s)\le\sqrt n$ for all large $n$. Given
+$0\le\rho<\rho_c$, choose $\rho<v<s<t<\rho_c$, possible since $\rho_c>0$. Integrating \eqref{eq:u} for $\log u_n$
+from $v$ to $s$ gives $u_n(v)\le\exp[-b(s-v)\sqrt n]$ for all large $n$, so $S_\infty(v)=\sum_{j\ge0}u_j(v)<\infty$.
+Integrating once more, from $\rho$ to $v$, and using $S_n(r)\le S_\infty(v)$ for $r\le v$, gives for every $n\ge1$
+\[
+  \theta_n(\rho)=u_n(\rho)^2\le\exp\Bigl[-\frac{2b(v-\rho)}{S_\infty(v)}\,n\Bigr].
+\]
+This proves Theorem~\ref{thm:main}, with $\rho_c\in(0,1)$ from Appendix~\ref{app:nontrivial}. \hfill$\square$
+
+\begin{remark}
+Sections~\ref{sec:race}--\ref{sec:influence} and the two sections after them use only that $J\ge0$ is symmetric with
+$\sum_zJ(z)e^{a\norm z1}<\infty$ for some $a>0$, together with the logistic rule. A finite time horizon $T$ changes $e$
+in Lemma~\ref{lem:influence} to $e^T$ and $\varepsilon$ to $(1-e^{-T})e^{-W}/2$. \end{remark}
+
+\section*{Open problems}
+\begin{enumerate}
+\item \emph{Above the critical density.} Show that for $\rho>\rho_c$ the probability that $B_n$ is not joined to
+$\partial B_{2n}$ by plus spins decays exponentially, as~\cite[\S8, second list, item~1]{AABT} asks for the off-critical phases.
+The integration of Section~\ref{sec:integration} needs $\theta_n\to0$, which holds only below $\rho_c$. Above
+$\rho_c$ one would run the argument, after spin reversal, for minus arms in the star-adjacency graph, with the
+decision tree adapted to that graph, and then relate the decay of these arms to crossings by plus paths through
+planar duality; neither step is carried out here.
+\item \emph{Continuity at the threshold.} Is there no infinite plus cluster at $\rho=\rho_c$, as \cite[Theorem~1.2]{AABT} prove for the
+nearest-neighbour Glauber dynamics? Our differential inequality controls $\theta_n$ only strictly below $\rho_c$.
+\item \emph{Other kernels and times.} Prove $\rho_c(T)\in(0,1)$ for general exponentially decaying symmetric kernels
+$\beta J$ and times $T$, and describe for which $(\beta,T)$ the transition is nontrivial, in the spirit of
+\cite[Theorem~1.1]{AABT}.
+\item \emph{Polynomial tails.} The argument uses an exponential moment of $J$ in~\eqref{eq:tail}. For
+couplings with polynomial decay the path count of Section~\ref{sec:backward} diverges in the weighted form used for \eqref{eq:tail}, and the revealment bound of Lemma~\ref{lem:reveal} is lost. Does exponential decay below $\rho_c$ still hold?
+\end{enumerate}
+
+\section*{Code and data availability}
+The file \texttt{check\_constants.py} (Python~3, standard library, exact rational arithmetic except for two floating-point grid evaluations)
+verifies the numerical claims of Section~\ref{sec:race} and Appendix~\ref{app:nontrivial}: $W=8$, the moments of
+$L_i$, the formula for $\E L^2$, the inequalities for $e^2$, $e^{3/2}$, $e^8$, $q(5/8)$ and the tangent slope, and
+$9\cdot288\cdot\eta<1$. It is distributed with the source files and the compiled paper at
+\url{https://github.com/yspennstate/exponential-decay-long-range-glauber-finite-time}. The work used Math Brain~\cite{MathBrainRepo}.
+
+\section*{Acknowledgments}
+This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
+project, its goals and its list of problems, from which the remark of Alves, Amir, Baldasso and
+Teixeira~\cite[\S8]{AABT} was taken. Results known before this work are those of~\cite{AABT}, \cite{OSSS}, \cite{DRT},
+\cite{DHKN}, \cite{Rus} and~\cite{Tim}, as cited; Theorem~\ref{thm:main} and its proof are new. An OpenAI Codex agent
+(model gpt-6.2-sol, reasoning effort high) found and wrote the proof. A second Codex agent (model gpt-6.2-astra, reasoning effort xhigh), given that manuscript as an
+auditor, checked it line by line. A Claude Opus 5.5 (Anthropic) agent checked every step and every constant by
+hand, read Sections~1, 4 and~8 of~\cite{AABT} in the source, searched the literature, rewrote the manuscript into the
+present text, and wrote \texttt{check\_constants.py}, which was run. A second Claude agent (Claude Opus 5.5, Anthropic) read the manuscript and checked every step and every constant. No proof assistant was
+used. The human author directed and authorized the final release of this paper, stands behind every mathematical
+claim, citation and any remaining error, and assumes full and sole scholarly responsibility.
+
+\appendix
+\section{The critical density is nontrivial}\label{app:nontrivial}
+
+Let $s\in[0,1]$ be the fraction of the interaction mass on minus spins; the field is $W(1-2s)=8-16s$, so a plus spin
+becomes minus at rate $q(s)=(1+e^{8-16s})^{-1}$. Put $q_0=q(0)$ and $\gamma=3/2$. We claim
+\begin{equation}\label{eq:rate}
+  q(s)\le q_0+\gamma s,\qquad s\in[0,1].
+\end{equation}
+On $[0,1/2]$ the function $q$ is convex, so it lies below its chord, which has slope $1-2q_0<1$. On $[1/2,2/3]$ it is
+concave and lies below its tangent at $5/8$. Since $7<e^2<8$ (from $e^2>109/15$, the series through order five, and
+$e<2.72$), the value $q(5/8)=(1+e^{-2})^{-1}$ is below $8/9$ and the slope $16e^2/(1+e^2)^2$ lies between $128/81$ and
+$7/4$. The tangent minus $\gamma s$ is increasing, and its value at $2/3$ is at most $8/9+(7/4)/24-1<0$. For $s\ge2/3$,
+$q(s)\le1\le\gamma s$.
+
+Take $\lambda=10^{-5}$ and $\rho=e^{-\lambda}$, realised by an independent Poisson$(\lambda)$ number of \emph{seeds} at
+each site, the initial spin being minus exactly when there is a seed. In a finite box with plus exterior, the minus set
+up to time $1$ is contained in a permanent infection process in which each site is infected spontaneously at rate
+$q_0$ and each infected site infects at rate $\gamma$ a site displaced by a $J/W$-distributed vector. Indeed, by
+\eqref{eq:rate} and inclusion of the minus set in the infected set, a minus birth at an uninfected site can be coupled
+below an infection by thinning; minus births at infected sites and minus-to-plus flips use their own rates, so the
+coupling preserves inclusion with the correct marginals.
+
+The infection is in turn contained in a union of independent branching random walks, one for each initial seed and
+each spontaneous infection: each particle stays put and at rate $\gamma$ produces a child displaced by $J/W$. (Give
+each newly infected site a representative particle, continuing that particle's birth clocks; keep other particles in
+the dominating walks.) Grow every walk for a full unit of time and add spontaneous infections on all of $\Z^2$; this
+only enlarges the union. Join each child to its parent by a fixed coordinate-order lattice path. A walk from one seed
+then produces a finite connected set $G$, translated to the seed; the numbers of seeds are independent Poisson of mean
+$\eta=q_0+\lambda$, and the sets are independent given the seeds.
+
+Let $Y$ be the final particle count of a walk from one particle and $m=e^\gamma$. The Yule process with rate $\gamma j$
+at population $j$ has $\Pp(Y=j)=m^{-1}(1-m^{-1})^{j-1}$ for $j\ge1$. Let $L_i$ be the $\ell^1$ length of the $i$th
+displacement, independent of $Y$, and $L=1+\sum_{i=1}^{Y-1}L_i$, which bounds $|G|$ and $1+\operatorname{diam}_\infty
+G$. Here $\Pp(L_i=r)=r2^{-r}/2$, so $\E L_i=3$ and $\E L_i^2=13$. With $N=Y-1$, $\E N=m-1$ and
+$\E N^2=2m^2-3m+1$, one gets $\E[(L-1)^2]=4(m-1)+9(2m^2-3m+1)$ and
+\[
+  \E L^2=18m^2-17m<288,\qquad 9\eta\,\E L^2<1 ,
+\]
+using $m=e^{3/2}<9/2$ (the series through order six with a geometric tail bound), $18m^2-17m$ increasing for $m\ge1$
+and equal to $288$ at $m=9/2$, and $q_0<1/2700$ (since $e^8>(109/15)^4>2788$), so that
+$9\cdot288\cdot(1/2700+10^{-5})<0.986$. Since $L$ has an exponential moment, dominated convergence gives $a_0>0$ with
+$9\eta\,\E[L^2e^{a_0L}]<1$.
+
+Call two sites star adjacent if their $\ell^\infty$ distance is one. A star path in the union of the translated sets
+from a site $x$ to $\ell^\infty$ distance $r$ yields a chain of distinct seeds whose successive sets intersect or are
+star adjacent, the first set containing $x$; removing loops, the chain is simple. The distance between its endpoints is
+at most the sum of its $L$'s. With the sets fixed relative to their seeds, at most $|G_1|$ translations of the first
+set cover $x$, and given the translation of $G_i$ there are at most $9|G_i||G_{i+1}|$ translations of the next. By the
+Poisson factorial moment formula, the expected number of such chains of $j$ seeds, weighted by $e^{a_0\sum_iL^{(i)}}$ with $L^{(i)}$ the bound $L$ for the $i$th set, is at
+most $9^{j-1}\eta^j\bigl(\E[L^2e^{a_0L}]\bigr)^j$. Summing over $j\ge1$ gives a finite $C_0$, and the probability of a
+minus star arm from $x$ to distance $r$ is at most $C_0e^{-a_0r}$, uniformly in $x$ and in the box; by local
+convergence the same holds in infinite volume at plus density $e^{-\lambda}$.
+
+Suppose there is no infinite plus cluster. Then $B_n$ together with the plus clusters that meet or neighbour it is a
+finite connected set, and the vertices adjacent to it in the unbounded component of its complement are minus and form
+a star-connected set~\cite{Tim}. This set meets the positive horizontal axis at some $(j,0)$ with $j\ge n$ and the
+negative one, so $(j,0)$ has a minus star arm to distance at least $j$. Summing $C_0e^{-a_0j}$ over $j\ge n$ and
+letting $n\to\infty$ shows that a plus cluster percolates almost surely at density $e^{-\lambda}$. Global spin
+reversal, using $\ell(-h)=1-\ell(h)$ and the symmetry of $J$, gives exponential decay of plus star arms at density
+$1-e^{-\lambda}$. Hence $1-e^{-\lambda}\le\rho_c\le e^{-\lambda}$.
+
+\begin{thebibliography}{AABT}
+\bibitem[AABT]{AABT} C.~Alves, G.~Amir, R.~Baldasso and A.~Teixeira, \emph{Percolation phase transition on planar spin
+systems}, Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{60} (2024), 2549--2580. \url{https://doi.org/10.1214/23-AIHP1410}; arXiv:2105.13314.
+\bibitem[DHKN]{DHKN} S.~Dughmi, J.~Hartline, R.~D.~Kleinberg and R.~Niazadeh, \emph{Bernoulli factories and black-box
+reductions in mechanism design}, J. ACM \textbf{68} (2021), article~10.
+\bibitem[DRT]{DRT} H.~Duminil-Copin, A.~Raoufi and V.~Tassion, \emph{Sharp phase transition for the random-cluster and
+Potts models via decision trees}, Ann. of Math. \textbf{189} (2019), 75--99.
+\bibitem[OSSS]{OSSS} R.~O'Donnell, M.~Saks, O.~Schramm and R.~A.~Servedio, \emph{Every decision tree has an influential
+variable}, in Proc. 46th IEEE FOCS (2005), 31--39.
+\bibitem[Rus]{Rus} L.~Russo, \emph{On the critical percolation probabilities}, Z. Wahrsch. Verw. Gebiete \textbf{56}
+(1981), 229--237.
+\bibitem[Tim]{Tim} \'A.~Tim\'ar, \emph{Boundary-connectivity via graph theory}, Proc. Amer. Math. Soc. \textbf{141}
+(2013), 475--480.
+\bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+\bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, October 2026. \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+\end{document}
