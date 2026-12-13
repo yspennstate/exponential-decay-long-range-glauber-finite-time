@@ -190,12 +190,22 @@ If the record of $x$ is read, some query at a $y\in B_n$ has a backward path to 
 $\sum_y\sqrt{\Pp_k(\text{query at }y)}\,e^{M_a/2}e^{-a\norm{x-y}1/2}$. Averaging over $k$ gives the claim.
 \end{proof}
 
-The OSSS inequality holds for randomized decision trees on any product of probability spaces
-\cite[Theorem~3.1]{OSSS} (see also~\cite[\S1]{DRT}). It is stated there for $\pm1$-valued functions; applied to $2f_{n,R}-1$ it gives, with a factor $1/4$ to spare,
+The OSSS inequality \cite[Theorem~3.1]{OSSS} is stated for finite coordinate spaces, while the records contain
+continuous times. The proof carries over to any product of probability spaces; we give it in
+the form used here. Fix $k$, let $\omega$ be the records in $B_R$ and $\omega'$ an independent copy, and let
+$x_1,\dots,x_\tau$ be the sites whose records the algorithm reads on $\omega$, in order. Let $\omega^{(j)}$ agree with
+$\omega'$ at $x_1,\dots,x_j$ and with $\omega$ elsewhere. Given the records of $\omega$ at $x_1,\dots,x_{j-1}$ and the
+event $\{j\le\tau\}$, the site $x_j$ is determined, the records of $\omega$ at the sites not yet read are independent
+with their original laws, and the records of $\omega'$ are independent of everything else. So $\omega^{(j-1)}$ has the
+product law and $\omega^{(j)}$ is obtained from it by resampling the record of $x_j$, whence
+$\Pp\bigl(j\le\tau,\ f_{n,R}(\omega^{(j-1)})\ne f_{n,R}(\omega^{(j)})\bigr)=\E\bigl[I_{x_j};\,j\le\tau\bigr]$.
+Likewise, given the whole transcript, $f_{n,R}(\omega)$ is determined and $\omega^{(\tau)}$ has the product law; averaging over the
+transcript, $f_{n,R}(\omega)\ne f_{n,R}(\omega^{(\tau)})$ with probability $2\theta_{n,R}(1-\theta_{n,R})$. A union bound over
+$j$ and the average over $k$ give
 \[
-  \theta_{n,R}(1-\theta_{n,R})\le\sum_{x\in B_R}\delta_x I_x .
+  2\theta_{n,R}(1-\theta_{n,R})\le\sum_{x\in B_R}\delta_x I_x .
 \]
-Together with Lemmas~\ref{lem:influence} and~\ref{lem:reveal} and Russo's formula,
+Together with Lemmas~\ref{lem:influence} and~\ref{lem:reveal} and Russo's formula, dropping the factor $2$,
 \begin{equation}\label{eq:rhoR}
   \theta_{n,R}'(\rho)\ge\frac{n}{e A S_n(\rho)}\,\theta_{n,R}(\rho)\bigl(1-\theta_{n,R}(\rho)\bigr).
 \end{equation}
@@ -292,7 +302,7 @@ Teixeira~\cite[\S8]{AABT} was taken. Results known before this work are those of
 (model gpt-6.2-sol, reasoning effort high) found and wrote the proof. A second Codex agent (model gpt-6.2-astra, reasoning effort xhigh), given that manuscript as an
 auditor, checked it line by line. A Claude Opus 5.5 (Anthropic) agent checked every step and every constant by
 hand, read Sections~1, 4 and~8 of~\cite{AABT} in the source, searched the literature, rewrote the manuscript into the
-present text, and wrote \texttt{check\_constants.py}, which was run. A second Claude agent (Claude Opus 5.5, Anthropic) read the manuscript and checked every step and every constant. No proof assistant was
+present text, and wrote \texttt{check\_constants.py}, which was run. A second Claude agent (Claude Opus 5.5, Anthropic) read the manuscript and checked every step and every constant. A third Codex agent (model gpt-6.3-astra, reasoning effort xhigh) checked Sections~4 and~5 and Appendix~\ref{app:nontrivial} and supplied the proof of the OSSS inequality on general product spaces given in Section~5. No proof assistant was
 used. The human author directed and authorized the final release of this paper, stands behind every mathematical
 claim, citation and any remaining error, and assumes full and sole scholarly responsibility.
 
@@ -357,7 +367,7 @@ letting $n\to\infty$ shows that a plus cluster percolates almost surely at densi
 reversal, using $\ell(-h)=1-\ell(h)$ and the symmetry of $J$, gives exponential decay of plus star arms at density
 $1-e^{-\lambda}$. Hence $1-e^{-\lambda}\le\rho_c\le e^{-\lambda}$.
 
-\begin{thebibliography}{AABT}
+\begin{thebibliography}{AABT}\setlength{\itemsep}{0pt}
 \bibitem[AABT]{AABT} C.~Alves, G.~Amir, R.~Baldasso and A.~Teixeira, \emph{Percolation phase transition on planar spin
 systems}, Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{60} (2024), 2549--2580. \url{https://doi.org/10.1214/23-AIHP1410}; arXiv:2105.13314.
 \bibitem[DHKN]{DHKN} S.~Dughmi, J.~Hartline, R.~D.~Kleinberg and R.~Niazadeh, \emph{Bernoulli factories and black-box
