@@ -14,3 +14,5 @@ Files:
 - `check_constants.py`: checks the numerical claims of Section 2 and Appendix A in exact rational arithmetic
   (Python 3, standard library; two grid evaluations are in floating point).
 - `CHECK.log`: the output of `python check_constants.py`.
+
+Archived on Zenodo: https://doi.org/10.5281/zenodo.25147290 (all versions); current version https://doi.org/10.5281/zenodo.25159978
