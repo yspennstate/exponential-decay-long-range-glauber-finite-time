@@ -10,7 +10,7 @@ Probab. Stat. 60 (2024)).
 
 Files:
 
-- `paper.tex`, `paper.pdf`: the paper.
+- `paper.tex`, [`paper.pdf`](paper.pdf): the paper.
 - `check_constants.py`: checks the numerical claims of Section 2 and Appendix A in exact rational arithmetic
   (Python 3, standard library; two grid evaluations are in floating point).
 - `CHECK.log`: the output of `python check_constants.py`.
